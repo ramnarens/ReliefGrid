@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,17 +17,24 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    init_db()
-    db = SessionLocal()
     try:
-        seed_database(db, force_reset=False)
-    finally:
-        db.close()
-    sim_manager.start_background()
+        init_db()
+        db = SessionLocal()
+        try:
+            seed_database(db, force_reset=False)
+        finally:
+            db.close()
+    except Exception as exc:
+        print(f"[ReliefGrid] Startup DB init warning: {exc}")
+
+    is_serverless = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+    if not is_serverless:
+        sim_manager.start_background()
     try:
         yield
     finally:
-        sim_manager.stop_background()
+        if not is_serverless:
+            sim_manager.stop_background()
 
 
 app = FastAPI(

@@ -14,7 +14,7 @@ class Settings(BaseSettings):
 
     database_url: str = (
         "sqlite:////tmp/reliefgrid.db"
-        if os.environ.get("VERCEL")
+        if (os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"))
         else "sqlite:///./reliefgrid.db"
     )
     gemini_api_key: str = ""
