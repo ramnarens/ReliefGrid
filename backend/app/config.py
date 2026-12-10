@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -11,7 +12,11 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    database_url: str = "sqlite:///./reliefgrid.db"
+    database_url: str = (
+        "sqlite:////tmp/reliefgrid.db"
+        if os.environ.get("VERCEL")
+        else "sqlite:///./reliefgrid.db"
+    )
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
     weather_mode: str = "simulated"
