@@ -1,0 +1,2962 @@
+{
+  "scenario": {
+    "id": "brahmaputra-2026",
+    "name": "Brahmaputra Flood Response",
+    "region": "Guwahati, Assam, India",
+    "description": "Monsoon surge across the Brahmaputra basin impacting 6 relief camps (~8,000 residents).",
+    "center_lat": 26.158,
+    "center_lng": 91.742,
+    "timeline": [
+      {
+        "id": "evt-rain-intensify",
+        "at_min": 4.0,
+        "type": "WEATHER_UPDATE",
+        "title": "Monsoon Squall Intensifies",
+        "rainfall_mm_hr": 58.0,
+        "wind_kmh": 48.0,
+        "river_level_m": 51.4,
+        "forecast_summary": "Heavy downpour over Guwahati basin; river rising above danger mark (49.68m)."
+      },
+      {
+        "id": "evt-flood-stage-2",
+        "at_min": 8.0,
+        "type": "FLOOD_EXPAND",
+        "title": "Stage 2 Flood Surge \u2014 Roads Submerged",
+        "activate_zones": [
+          "fz-bharalu-basin",
+          "fz-panbazar-bank"
+        ],
+        "road_updates": [
+          {
+            "edge_id": "edge-chandmari-noonmati",
+            "status": "BLOCKED",
+            "water_depth_m": 1.35,
+            "reason": "Bharalu overflow submerges Chandmari-Noonmati direct road"
+          },
+          {
+            "edge_id": "edge-amingaon-majuli",
+            "status": "BLOCKED",
+            "water_depth_m": 1.6,
+            "reason": "North Bank causeway washed out"
+          },
+          {
+            "edge_id": "edge-majuli-northferry",
+            "status": "BLOCKED",
+            "water_depth_m": 1.4,
+            "reason": "Char island approach road submerged"
+          },
+          {
+            "edge_id": "edge-panbazar-chandmari",
+            "status": "BLOCKED",
+            "water_depth_m": 1.15,
+            "reason": "Riverfront road inundated"
+          },
+          {
+            "edge_id": "edge-fancy-panbazar",
+            "status": "RISKY",
+            "water_depth_m": 0.45,
+            "reason": "Standing water 0.45m; 4x4/5T only"
+          }
+        ],
+        "trigger_replan": true
+      },
+      {
+        "id": "evt-midroute-failure",
+        "at_min": 22.0,
+        "type": "ROAD_FAILURE",
+        "title": "VIP Road-Narengi Culvert Collapse",
+        "activate_zones": [
+          "fz-gs-road-flash"
+        ],
+        "road_updates": [
+          {
+            "edge_id": "edge-vip-naregni",
+            "status": "BLOCKED",
+            "water_depth_m": 1.8,
+            "reason": "Flash flood culvert washout mid-route on VIP Road"
+          },
+          {
+            "edge_id": "edge-bhangagarh-zooroad",
+            "status": "BLOCKED",
+            "water_depth_m": 1.5,
+            "reason": "Zoo Road bridge submerged"
+          }
+        ],
+        "trigger_replan": true
+      },
+      {
+        "id": "evt-supplier-arrival",
+        "at_min": 36.0,
+        "type": "SUPPLIER_ARRIVAL",
+        "title": "Regional Replenishment Convoy Arrives",
+        "trigger_replan": true
+      }
+    ]
+  },
+  "initial_weather": {
+    "rainfall_mm_hr": 24.0,
+    "wind_kmh": 26.0,
+    "river_level_m": 49.8,
+    "forecast_summary": "Moderate monsoon rain; Brahmaputra river near danger mark.",
+    "risk_level": "MODERATE"
+  },
+  "nodes": [
+    {
+      "id": "node-wh-central",
+      "name": "Guwahati Central Depot",
+      "lat": 26.165,
+      "lng": 91.745,
+      "node_type": "WAREHOUSE",
+      "elevation_m": 56.0
+    },
+    {
+      "id": "node-wh-pandu",
+      "name": "Pandu River Port Jetty",
+      "lat": 26.168,
+      "lng": 91.678,
+      "node_type": "JETTY",
+      "elevation_m": 51.0
+    },
+    {
+      "id": "node-wh-khanapara",
+      "name": "Khanapara East Depot",
+      "lat": 26.122,
+      "lng": 91.818,
+      "node_type": "WAREHOUSE",
+      "elevation_m": 62.0
+    },
+    {
+      "id": "node-sup-nalbari",
+      "name": "Nalbari Highway Entry",
+      "lat": 26.185,
+      "lng": 91.652,
+      "node_type": "SUPPLIER",
+      "elevation_m": 57.0
+    },
+    {
+      "id": "node-sup-nagaon",
+      "name": "Nagaon East Highway",
+      "lat": 26.135,
+      "lng": 91.845,
+      "node_type": "SUPPLIER",
+      "elevation_m": 60.0
+    },
+    {
+      "id": "node-sup-tezpur",
+      "name": "Tezpur North Link",
+      "lat": 26.215,
+      "lng": 91.765,
+      "node_type": "SUPPLIER",
+      "elevation_m": 58.0
+    },
+    {
+      "id": "node-sup-shillong",
+      "name": "Shillong GS Road Entry",
+      "lat": 26.102,
+      "lng": 91.825,
+      "node_type": "SUPPLIER",
+      "elevation_m": 72.0
+    },
+    {
+      "id": "node-camp-panbazar",
+      "name": "Panbazar Riverfront Camp",
+      "lat": 26.1865,
+      "lng": 91.742,
+      "node_type": "CAMP",
+      "elevation_m": 50.5
+    },
+    {
+      "id": "node-camp-jalukbari",
+      "name": "Jalukbari University Camp",
+      "lat": 26.1535,
+      "lng": 91.662,
+      "node_type": "CAMP",
+      "elevation_m": 54.0
+    },
+    {
+      "id": "node-camp-majuli",
+      "name": "North Bank Char Camp",
+      "lat": 26.202,
+      "lng": 91.705,
+      "node_type": "CAMP",
+      "elevation_m": 49.5
+    },
+    {
+      "id": "node-camp-dispur",
+      "name": "Dispur Relief Hub",
+      "lat": 26.141,
+      "lng": 91.79,
+      "node_type": "CAMP",
+      "elevation_m": 55.5
+    },
+    {
+      "id": "node-camp-noonmati",
+      "name": "Noonmati Industrial Camp",
+      "lat": 26.178,
+      "lng": 91.805,
+      "node_type": "CAMP",
+      "elevation_m": 53.0
+    },
+    {
+      "id": "node-camp-kamakhya",
+      "name": "Kamakhya Foothill Camp",
+      "lat": 26.162,
+      "lng": 91.705,
+      "node_type": "CAMP",
+      "elevation_m": 64.0
+    },
+    {
+      "id": "node-saraighat-s",
+      "name": "Saraighat Bridge South",
+      "lat": 26.1705,
+      "lng": 91.668,
+      "node_type": "BRIDGE",
+      "elevation_m": 55.0
+    },
+    {
+      "id": "node-saraighat-n",
+      "name": "Saraighat Bridge North",
+      "lat": 26.192,
+      "lng": 91.672,
+      "node_type": "BRIDGE",
+      "elevation_m": 55.0
+    },
+    {
+      "id": "node-maligaon",
+      "name": "Maligaon Junction",
+      "lat": 26.161,
+      "lng": 91.691,
+      "node_type": "INTERSECTION",
+      "elevation_m": 54.5
+    },
+    {
+      "id": "node-bharalumukh",
+      "name": "Bharalumukh Crossing",
+      "lat": 26.1735,
+      "lng": 91.725,
+      "node_type": "INTERSECTION",
+      "elevation_m": 52.0
+    },
+    {
+      "id": "node-fancy-bazar",
+      "name": "Fancy Bazar",
+      "lat": 26.183,
+      "lng": 91.735,
+      "node_type": "INTERSECTION",
+      "elevation_m": 51.0
+    },
+    {
+      "id": "node-paltan-bazar",
+      "name": "Paltan Bazar Hub",
+      "lat": 26.179,
+      "lng": 91.751,
+      "node_type": "INTERSECTION",
+      "elevation_m": 54.0
+    },
+    {
+      "id": "node-chandmari",
+      "name": "Chandmari Flyover",
+      "lat": 26.1835,
+      "lng": 91.773,
+      "node_type": "INTERSECTION",
+      "elevation_m": 53.5
+    },
+    {
+      "id": "node-bhangagarh",
+      "name": "Bhangagarh GS Road",
+      "lat": 26.164,
+      "lng": 91.768,
+      "node_type": "INTERSECTION",
+      "elevation_m": 55.0
+    },
+    {
+      "id": "node-ulubari",
+      "name": "Ulubari Crossing",
+      "lat": 26.1715,
+      "lng": 91.758,
+      "node_type": "INTERSECTION",
+      "elevation_m": 54.5
+    },
+    {
+      "id": "node-ganeshguri",
+      "name": "Ganeshguri Flyover",
+      "lat": 26.1505,
+      "lng": 91.781,
+      "node_type": "INTERSECTION",
+      "elevation_m": 56.0
+    },
+    {
+      "id": "node-sixmile",
+      "name": "Six Mile Junction",
+      "lat": 26.136,
+      "lng": 91.805,
+      "node_type": "INTERSECTION",
+      "elevation_m": 58.0
+    },
+    {
+      "id": "node-beltola",
+      "name": "Beltola Tiniali",
+      "lat": 26.128,
+      "lng": 91.792,
+      "node_type": "INTERSECTION",
+      "elevation_m": 57.5
+    },
+    {
+      "id": "node-basistha",
+      "name": "Basistha Chariali",
+      "lat": 26.115,
+      "lng": 91.785,
+      "node_type": "INTERSECTION",
+      "elevation_m": 59.0
+    },
+    {
+      "id": "node-lokhra",
+      "name": "Lokhra NH-27",
+      "lat": 26.119,
+      "lng": 91.748,
+      "node_type": "INTERSECTION",
+      "elevation_m": 57.0
+    },
+    {
+      "id": "node-lalganesh",
+      "name": "Lalganesh Junction",
+      "lat": 26.137,
+      "lng": 91.742,
+      "node_type": "INTERSECTION",
+      "elevation_m": 55.5
+    },
+    {
+      "id": "node-kahilipara",
+      "name": "Kahilipara Bypass",
+      "lat": 26.135,
+      "lng": 91.762,
+      "node_type": "INTERSECTION",
+      "elevation_m": 56.5
+    },
+    {
+      "id": "node-gorchuk",
+      "name": "Gorchuk NH-27",
+      "lat": 26.126,
+      "lng": 91.708,
+      "node_type": "INTERSECTION",
+      "elevation_m": 56.0
+    },
+    {
+      "id": "node-isbt",
+      "name": "Betkuchi ISBT",
+      "lat": 26.122,
+      "lng": 91.725,
+      "node_type": "INTERSECTION",
+      "elevation_m": 56.5
+    },
+    {
+      "id": "node-adabari",
+      "name": "Adabari Bus Stand",
+      "lat": 26.1655,
+      "lng": 91.682,
+      "node_type": "INTERSECTION",
+      "elevation_m": 53.0
+    },
+    {
+      "id": "node-fatasil",
+      "name": "Fatasil Ambari",
+      "lat": 26.156,
+      "lng": 91.728,
+      "node_type": "INTERSECTION",
+      "elevation_m": 54.0
+    },
+    {
+      "id": "node-zoo-road",
+      "name": "RG Baruah Zoo Road",
+      "lat": 26.171,
+      "lng": 91.782,
+      "node_type": "BRIDGE",
+      "elevation_m": 53.5
+    },
+    {
+      "id": "node-naregni",
+      "name": "Narengi Tinali",
+      "lat": 26.168,
+      "lng": 91.825,
+      "node_type": "INTERSECTION",
+      "elevation_m": 56.5
+    },
+    {
+      "id": "node-vip-road",
+      "name": "VIP Road Borbari",
+      "lat": 26.148,
+      "lng": 91.815,
+      "node_type": "INTERSECTION",
+      "elevation_m": 57.0
+    },
+    {
+      "id": "node-hatigaon",
+      "name": "Hatigaon Chariali",
+      "lat": 26.139,
+      "lng": 91.775,
+      "node_type": "INTERSECTION",
+      "elevation_m": 56.0
+    },
+    {
+      "id": "node-northbank-w",
+      "name": "Amingaon West",
+      "lat": 26.198,
+      "lng": 91.685,
+      "node_type": "INTERSECTION",
+      "elevation_m": 52.0
+    },
+    {
+      "id": "node-northbank-e",
+      "name": "North Guwahati Ferry",
+      "lat": 26.196,
+      "lng": 91.728,
+      "node_type": "JETTY",
+      "elevation_m": 50.5
+    },
+    {
+      "id": "node-dharapur",
+      "name": "Dharapur NH-17",
+      "lat": 26.141,
+      "lng": 91.648,
+      "node_type": "INTERSECTION",
+      "elevation_m": 55.0
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-jaluk-saraighat",
+      "name": "Jalukbari - Saraighat",
+      "from_node_id": "node-camp-jalukbari",
+      "to_node_id": "node-saraighat-s",
+      "geometry": [
+        [
+          26.1535,
+          91.662
+        ],
+        [
+          26.1632,
+          91.66416
+        ],
+        [
+          26.1705,
+          91.668
+        ]
+      ],
+      "distance_km": 1.98,
+      "speed_kmh": 45,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-jaluk-dharapur",
+      "name": "Jalukbari - Dharapur",
+      "from_node_id": "node-camp-jalukbari",
+      "to_node_id": "node-dharapur",
+      "geometry": [
+        [
+          26.1535,
+          91.662
+        ],
+        [
+          26.14605,
+          91.65584
+        ],
+        [
+          26.141,
+          91.648
+        ]
+      ],
+      "distance_km": 1.97,
+      "speed_kmh": 50,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-dharapur-gorchuk",
+      "name": "Dharapur - Gorchuk NH27",
+      "from_node_id": "node-dharapur",
+      "to_node_id": "node-gorchuk",
+      "geometry": [
+        [
+          26.141,
+          91.648
+        ],
+        [
+          26.1347,
+          91.67716
+        ],
+        [
+          26.126,
+          91.708
+        ]
+      ],
+      "distance_km": 6.22,
+      "speed_kmh": 60,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-gorchuk-isbt",
+      "name": "Gorchuk - ISBT NH27",
+      "from_node_id": "node-gorchuk",
+      "to_node_id": "node-isbt",
+      "geometry": [
+        [
+          26.126,
+          91.708
+        ],
+        [
+          26.1228,
+          91.71734
+        ],
+        [
+          26.122,
+          91.725
+        ]
+      ],
+      "distance_km": 1.75,
+      "speed_kmh": 60,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-isbt-lokhra",
+      "name": "ISBT - Lokhra NH27",
+      "from_node_id": "node-isbt",
+      "to_node_id": "node-lokhra",
+      "geometry": [
+        [
+          26.122,
+          91.725
+        ],
+        [
+          26.1217,
+          91.73566
+        ],
+        [
+          26.119,
+          91.748
+        ]
+      ],
+      "distance_km": 2.32,
+      "speed_kmh": 60,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-lokhra-basistha",
+      "name": "Lokhra - Basistha NH27",
+      "from_node_id": "node-lokhra",
+      "to_node_id": "node-basistha",
+      "geometry": [
+        [
+          26.119,
+          91.748
+        ],
+        [
+          26.1158,
+          91.76734
+        ],
+        [
+          26.115,
+          91.785
+        ]
+      ],
+      "distance_km": 3.72,
+      "speed_kmh": 60,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-basistha-khanapara",
+      "name": "Basistha - Khanapara NH27",
+      "from_node_id": "node-basistha",
+      "to_node_id": "node-wh-khanapara",
+      "geometry": [
+        [
+          26.115,
+          91.785
+        ],
+        [
+          26.1197,
+          91.80066
+        ],
+        [
+          26.122,
+          91.818
+        ]
+      ],
+      "distance_km": 3.39,
+      "speed_kmh": 55,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-khanapara-shillong",
+      "name": "Khanapara - Shillong Hwy",
+      "from_node_id": "node-wh-khanapara",
+      "to_node_id": "node-sup-shillong",
+      "geometry": [
+        [
+          26.122,
+          91.818
+        ],
+        [
+          26.1108,
+          91.82234
+        ],
+        [
+          26.102,
+          91.825
+        ]
+      ],
+      "distance_km": 2.33,
+      "speed_kmh": 50,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-khanapara-sixmile",
+      "name": "Khanapara - Six Mile",
+      "from_node_id": "node-wh-khanapara",
+      "to_node_id": "node-sixmile",
+      "geometry": [
+        [
+          26.122,
+          91.818
+        ],
+        [
+          26.1302,
+          91.81066
+        ],
+        [
+          26.136,
+          91.805
+        ]
+      ],
+      "distance_km": 2.03,
+      "speed_kmh": 45,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-sixmile-nagaon",
+      "name": "Six Mile - Nagaon Hwy",
+      "from_node_id": "node-sixmile",
+      "to_node_id": "node-sup-nagaon",
+      "geometry": [
+        [
+          26.136,
+          91.805
+        ],
+        [
+          26.1343,
+          91.82584
+        ],
+        [
+          26.135,
+          91.845
+        ]
+      ],
+      "distance_km": 3.99,
+      "speed_kmh": 55,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-sixmile-dispur",
+      "name": "Six Mile - Dispur",
+      "from_node_id": "node-sixmile",
+      "to_node_id": "node-camp-dispur",
+      "geometry": [
+        [
+          26.136,
+          91.805
+        ],
+        [
+          26.1397,
+          91.79666
+        ],
+        [
+          26.141,
+          91.79
+        ]
+      ],
+      "distance_km": 1.6,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-sixmile-vip",
+      "name": "Six Mile - VIP Road",
+      "from_node_id": "node-sixmile",
+      "to_node_id": "node-vip-road",
+      "geometry": [
+        [
+          26.136,
+          91.805
+        ],
+        [
+          26.1408,
+          91.81084
+        ],
+        [
+          26.148,
+          91.815
+        ]
+      ],
+      "distance_km": 1.67,
+      "speed_kmh": 45,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-vip-naregni",
+      "name": "VIP Road - Narengi",
+      "from_node_id": "node-vip-road",
+      "to_node_id": "node-naregni",
+      "geometry": [
+        [
+          26.148,
+          91.815
+        ],
+        [
+          26.1592,
+          91.81916
+        ],
+        [
+          26.168,
+          91.825
+        ]
+      ],
+      "distance_km": 2.44,
+      "speed_kmh": 45,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-naregni-noonmati",
+      "name": "Narengi - Noonmati",
+      "from_node_id": "node-naregni",
+      "to_node_id": "node-camp-noonmati",
+      "geometry": [
+        [
+          26.168,
+          91.825
+        ],
+        [
+          26.1718,
+          91.81584
+        ],
+        [
+          26.178,
+          91.805
+        ]
+      ],
+      "distance_km": 2.28,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-naregni-nagaon",
+      "name": "Narengi - Nagaon Link",
+      "from_node_id": "node-naregni",
+      "to_node_id": "node-sup-nagaon",
+      "geometry": [
+        [
+          26.168,
+          91.825
+        ],
+        [
+          26.1527,
+          91.83416
+        ],
+        [
+          26.135,
+          91.845
+        ]
+      ],
+      "distance_km": 4.18,
+      "speed_kmh": 45,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-beltola-basistha",
+      "name": "Beltola - Basistha",
+      "from_node_id": "node-beltola",
+      "to_node_id": "node-basistha",
+      "geometry": [
+        [
+          26.128,
+          91.792
+        ],
+        [
+          26.1203,
+          91.78934
+        ],
+        [
+          26.115,
+          91.785
+        ]
+      ],
+      "distance_km": 1.61,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-beltola-sixmile",
+      "name": "Beltola - Six Mile",
+      "from_node_id": "node-beltola",
+      "to_node_id": "node-sixmile",
+      "geometry": [
+        [
+          26.128,
+          91.792
+        ],
+        [
+          26.1332,
+          91.79766
+        ],
+        [
+          26.136,
+          91.805
+        ]
+      ],
+      "distance_km": 1.57,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-beltola-dispur",
+      "name": "Beltola - Dispur",
+      "from_node_id": "node-beltola",
+      "to_node_id": "node-camp-dispur",
+      "geometry": [
+        [
+          26.128,
+          91.792
+        ],
+        [
+          26.1333,
+          91.79184
+        ],
+        [
+          26.141,
+          91.79
+        ]
+      ],
+      "distance_km": 1.46,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-hatigaon-beltola",
+      "name": "Hatigaon - Beltola",
+      "from_node_id": "node-hatigaon",
+      "to_node_id": "node-beltola",
+      "geometry": [
+        [
+          26.139,
+          91.775
+        ],
+        [
+          26.1347,
+          91.78266
+        ],
+        [
+          26.128,
+          91.792
+        ]
+      ],
+      "distance_km": 2.09,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-hatigaon-ganeshguri",
+      "name": "Hatigaon - Ganeshguri",
+      "from_node_id": "node-hatigaon",
+      "to_node_id": "node-ganeshguri",
+      "geometry": [
+        [
+          26.139,
+          91.775
+        ],
+        [
+          26.14355,
+          91.77884
+        ],
+        [
+          26.1505,
+          91.781
+        ]
+      ],
+      "distance_km": 1.41,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-hatigaon-kahilipara",
+      "name": "Hatigaon - Kahilipara",
+      "from_node_id": "node-hatigaon",
+      "to_node_id": "node-kahilipara",
+      "geometry": [
+        [
+          26.139,
+          91.775
+        ],
+        [
+          26.1382,
+          91.76766
+        ],
+        [
+          26.135,
+          91.762
+        ]
+      ],
+      "distance_km": 1.37,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-kahilipara-lalganesh",
+      "name": "Kahilipara - Lalganesh",
+      "from_node_id": "node-kahilipara",
+      "to_node_id": "node-lalganesh",
+      "geometry": [
+        [
+          26.135,
+          91.762
+        ],
+        [
+          26.1348,
+          91.75284
+        ],
+        [
+          26.137,
+          91.742
+        ]
+      ],
+      "distance_km": 2.01,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-lalganesh-lokhra",
+      "name": "Lalganesh - Lokhra",
+      "from_node_id": "node-lalganesh",
+      "to_node_id": "node-lokhra",
+      "geometry": [
+        [
+          26.137,
+          91.742
+        ],
+        [
+          26.1292,
+          91.74416
+        ],
+        [
+          26.119,
+          91.748
+        ]
+      ],
+      "distance_km": 2.09,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-lalganesh-fatasil",
+      "name": "Lalganesh - Fatasil",
+      "from_node_id": "node-lalganesh",
+      "to_node_id": "node-fatasil",
+      "geometry": [
+        [
+          26.137,
+          91.742
+        ],
+        [
+          26.1453,
+          91.73584
+        ],
+        [
+          26.156,
+          91.728
+        ]
+      ],
+      "distance_km": 2.53,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-fatasil-bharalumukh",
+      "name": "Fatasil - Bharalumukh",
+      "from_node_id": "node-fatasil",
+      "to_node_id": "node-bharalumukh",
+      "geometry": [
+        [
+          26.156,
+          91.728
+        ],
+        [
+          26.16595,
+          91.72566
+        ],
+        [
+          26.1735,
+          91.725
+        ]
+      ],
+      "distance_km": 1.97,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-fatasil-central",
+      "name": "Fatasil - Central Depot",
+      "from_node_id": "node-fatasil",
+      "to_node_id": "node-wh-central",
+      "geometry": [
+        [
+          26.156,
+          91.728
+        ],
+        [
+          26.1593,
+          91.73734
+        ],
+        [
+          26.165,
+          91.745
+        ]
+      ],
+      "distance_km": 1.97,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-maligaon-jalukbari",
+      "name": "Maligaon - Jalukbari",
+      "from_node_id": "node-maligaon",
+      "to_node_id": "node-camp-jalukbari",
+      "geometry": [
+        [
+          26.161,
+          91.691
+        ],
+        [
+          26.15845,
+          91.67566
+        ],
+        [
+          26.1535,
+          91.662
+        ]
+      ],
+      "distance_km": 3.01,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-maligaon-kamakhya",
+      "name": "Maligaon - Kamakhya",
+      "from_node_id": "node-maligaon",
+      "to_node_id": "node-camp-kamakhya",
+      "geometry": [
+        [
+          26.161,
+          91.691
+        ],
+        [
+          26.1603,
+          91.69884
+        ],
+        [
+          26.162,
+          91.705
+        ]
+      ],
+      "distance_km": 1.4,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-maligaon-adabari",
+      "name": "Maligaon - Adabari",
+      "from_node_id": "node-maligaon",
+      "to_node_id": "node-adabari",
+      "geometry": [
+        [
+          26.161,
+          91.691
+        ],
+        [
+          26.16445,
+          91.68566
+        ],
+        [
+          26.1655,
+          91.682
+        ]
+      ],
+      "distance_km": 1.03,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-adabari-pandu",
+      "name": "Adabari - Pandu Jetty",
+      "from_node_id": "node-adabari",
+      "to_node_id": "node-wh-pandu",
+      "geometry": [
+        [
+          26.1655,
+          91.682
+        ],
+        [
+          26.16555,
+          91.68084
+        ],
+        [
+          26.168,
+          91.678
+        ]
+      ],
+      "distance_km": 0.8,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-adabari-saraighat",
+      "name": "Adabari - Saraighat",
+      "from_node_id": "node-adabari",
+      "to_node_id": "node-saraighat-s",
+      "geometry": [
+        [
+          26.1655,
+          91.682
+        ],
+        [
+          26.1692,
+          91.67416
+        ],
+        [
+          26.1705,
+          91.668
+        ]
+      ],
+      "distance_km": 1.5,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-kamakhya-bharalumukh",
+      "name": "Kamakhya - Bharalumukh",
+      "from_node_id": "node-camp-kamakhya",
+      "to_node_id": "node-bharalumukh",
+      "geometry": [
+        [
+          26.162,
+          91.705
+        ],
+        [
+          26.16655,
+          91.71584
+        ],
+        [
+          26.1735,
+          91.725
+        ]
+      ],
+      "distance_km": 2.37,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-bharalumukh-fancy",
+      "name": "Bharalumukh - Fancy Bazar",
+      "from_node_id": "node-bharalumukh",
+      "to_node_id": "node-fancy-bazar",
+      "geometry": [
+        [
+          26.1735,
+          91.725
+        ],
+        [
+          26.17945,
+          91.72916
+        ],
+        [
+          26.183,
+          91.735
+        ]
+      ],
+      "distance_km": 1.45,
+      "speed_kmh": 30,
+      "mode": "ROAD",
+      "water_depth_m": 0.1,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-fancy-panbazar",
+      "name": "Fancy Bazar - Panbazar Camp",
+      "from_node_id": "node-fancy-bazar",
+      "to_node_id": "node-camp-panbazar",
+      "geometry": [
+        [
+          26.183,
+          91.735
+        ],
+        [
+          26.18355,
+          91.73934
+        ],
+        [
+          26.1865,
+          91.742
+        ]
+      ],
+      "distance_km": 0.8,
+      "speed_kmh": 30,
+      "mode": "ROAD",
+      "water_depth_m": 0.25,
+      "status": "RISKY",
+      "source": "SIMULATED",
+      "reason": "Rising riverfront water",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-panbazar-paltan",
+      "name": "Panbazar - Paltan Bazar",
+      "from_node_id": "node-camp-panbazar",
+      "to_node_id": "node-paltan-bazar",
+      "geometry": [
+        [
+          26.1865,
+          91.742
+        ],
+        [
+          26.18395,
+          91.74566
+        ],
+        [
+          26.179,
+          91.751
+        ]
+      ],
+      "distance_km": 1.23,
+      "speed_kmh": 30,
+      "mode": "ROAD",
+      "water_depth_m": 0.15,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-paltan-central",
+      "name": "Paltan Bazar - Central Depot",
+      "from_node_id": "node-paltan-bazar",
+      "to_node_id": "node-wh-central",
+      "geometry": [
+        [
+          26.179,
+          91.751
+        ],
+        [
+          26.1708,
+          91.74884
+        ],
+        [
+          26.165,
+          91.745
+        ]
+      ],
+      "distance_km": 1.67,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-paltan-ulubari",
+      "name": "Paltan Bazar - Ulubari",
+      "from_node_id": "node-paltan-bazar",
+      "to_node_id": "node-ulubari",
+      "geometry": [
+        [
+          26.179,
+          91.751
+        ],
+        [
+          26.17645,
+          91.75366
+        ],
+        [
+          26.1715,
+          91.758
+        ]
+      ],
+      "distance_km": 1.09,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-ulubari-central",
+      "name": "Ulubari - Central Depot",
+      "from_node_id": "node-ulubari",
+      "to_node_id": "node-wh-central",
+      "geometry": [
+        [
+          26.1715,
+          91.758
+        ],
+        [
+          26.16705,
+          91.75234
+        ],
+        [
+          26.165,
+          91.745
+        ]
+      ],
+      "distance_km": 1.49,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-ulubari-bhangagarh",
+      "name": "Ulubari - Bhangagarh GS",
+      "from_node_id": "node-ulubari",
+      "to_node_id": "node-bhangagarh",
+      "geometry": [
+        [
+          26.1715,
+          91.758
+        ],
+        [
+          26.16895,
+          91.76216
+        ],
+        [
+          26.164,
+          91.768
+        ]
+      ],
+      "distance_km": 1.3,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-bhangagarh-ganeshguri",
+      "name": "Bhangagarh - Ganeshguri GS",
+      "from_node_id": "node-bhangagarh",
+      "to_node_id": "node-ganeshguri",
+      "geometry": [
+        [
+          26.164,
+          91.768
+        ],
+        [
+          26.15605,
+          91.77534
+        ],
+        [
+          26.1505,
+          91.781
+        ]
+      ],
+      "distance_km": 1.98,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-ganeshguri-dispur",
+      "name": "Ganeshguri - Dispur",
+      "from_node_id": "node-ganeshguri",
+      "to_node_id": "node-camp-dispur",
+      "geometry": [
+        [
+          26.1505,
+          91.781
+        ],
+        [
+          26.14695,
+          91.78466
+        ],
+        [
+          26.141,
+          91.79
+        ]
+      ],
+      "distance_km": 1.39,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-bhangagarh-zooroad",
+      "name": "Bhangagarh - Zoo Road Bridge",
+      "from_node_id": "node-bhangagarh",
+      "to_node_id": "node-zoo-road",
+      "geometry": [
+        [
+          26.164,
+          91.768
+        ],
+        [
+          26.1663,
+          91.77584
+        ],
+        [
+          26.171,
+          91.782
+        ]
+      ],
+      "distance_km": 1.6,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-zooroad-chandmari",
+      "name": "Zoo Road Bridge - Chandmari",
+      "from_node_id": "node-zoo-road",
+      "to_node_id": "node-chandmari",
+      "geometry": [
+        [
+          26.171,
+          91.782
+        ],
+        [
+          26.17845,
+          91.77666
+        ],
+        [
+          26.1835,
+          91.773
+        ]
+      ],
+      "distance_km": 1.65,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-chandmari-paltan",
+      "name": "Chandmari - Paltan Bazar",
+      "from_node_id": "node-chandmari",
+      "to_node_id": "node-paltan-bazar",
+      "geometry": [
+        [
+          26.1835,
+          91.773
+        ],
+        [
+          26.18005,
+          91.76284
+        ],
+        [
+          26.179,
+          91.751
+        ]
+      ],
+      "distance_km": 2.25,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-chandmari-noonmati",
+      "name": "Chandmari - Noonmati Direct",
+      "from_node_id": "node-chandmari",
+      "to_node_id": "node-camp-noonmati",
+      "geometry": [
+        [
+          26.1835,
+          91.773
+        ],
+        [
+          26.18195,
+          91.78816
+        ],
+        [
+          26.178,
+          91.805
+        ]
+      ],
+      "distance_km": 3.25,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.15,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-zooroad-noonmati",
+      "name": "Zoo Road - Noonmati",
+      "from_node_id": "node-zoo-road",
+      "to_node_id": "node-camp-noonmati",
+      "geometry": [
+        [
+          26.171,
+          91.782
+        ],
+        [
+          26.1733,
+          91.79434
+        ],
+        [
+          26.178,
+          91.805
+        ]
+      ],
+      "distance_km": 2.42,
+      "speed_kmh": 38,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-zooroad-vip",
+      "name": "Zoo Road - VIP Road",
+      "from_node_id": "node-zoo-road",
+      "to_node_id": "node-vip-road",
+      "geometry": [
+        [
+          26.171,
+          91.782
+        ],
+        [
+          26.1607,
+          91.79766
+        ],
+        [
+          26.148,
+          91.815
+        ]
+      ],
+      "distance_km": 4.17,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-dispur-vip",
+      "name": "Dispur - VIP Road",
+      "from_node_id": "node-camp-dispur",
+      "to_node_id": "node-vip-road",
+      "geometry": [
+        [
+          26.141,
+          91.79
+        ],
+        [
+          26.1433,
+          91.80334
+        ],
+        [
+          26.148,
+          91.815
+        ]
+      ],
+      "distance_km": 2.61,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-central-bharalumukh",
+      "name": "Central Depot - Bharalumukh",
+      "from_node_id": "node-wh-central",
+      "to_node_id": "node-bharalumukh",
+      "geometry": [
+        [
+          26.165,
+          91.745
+        ],
+        [
+          26.17045,
+          91.73416
+        ],
+        [
+          26.1735,
+          91.725
+        ]
+      ],
+      "distance_km": 2.21,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-central-fatasil-2",
+      "name": "Central Depot - Lalganesh",
+      "from_node_id": "node-wh-central",
+      "to_node_id": "node-lalganesh",
+      "geometry": [
+        [
+          26.165,
+          91.745
+        ],
+        [
+          26.1498,
+          91.74434
+        ],
+        [
+          26.137,
+          91.742
+        ]
+      ],
+      "distance_km": 3.13,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-saraighat-bridge",
+      "name": "Saraighat River Bridge",
+      "from_node_id": "node-saraighat-s",
+      "to_node_id": "node-saraighat-n",
+      "geometry": [
+        [
+          26.1705,
+          91.668
+        ],
+        [
+          26.18245,
+          91.66916
+        ],
+        [
+          26.192,
+          91.672
+        ]
+      ],
+      "distance_km": 2.42,
+      "speed_kmh": 45,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-saraighatn-nalbari",
+      "name": "Saraighat N - Nalbari Hwy",
+      "from_node_id": "node-saraighat-n",
+      "to_node_id": "node-sup-nalbari",
+      "geometry": [
+        [
+          26.192,
+          91.672
+        ],
+        [
+          26.1873,
+          91.66284
+        ],
+        [
+          26.185,
+          91.652
+        ]
+      ],
+      "distance_km": 2.14,
+      "speed_kmh": 50,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-saraighatn-amingaon",
+      "name": "Saraighat N - Amingaon",
+      "from_node_id": "node-saraighat-n",
+      "to_node_id": "node-northbank-w",
+      "geometry": [
+        [
+          26.192,
+          91.672
+        ],
+        [
+          26.1962,
+          91.67766
+        ],
+        [
+          26.198,
+          91.685
+        ]
+      ],
+      "distance_km": 1.46,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-amingaon-majuli",
+      "name": "North Bank Causeway (Low)",
+      "from_node_id": "node-northbank-w",
+      "to_node_id": "node-camp-majuli",
+      "geometry": [
+        [
+          26.198,
+          91.685
+        ],
+        [
+          26.1988,
+          91.69584
+        ],
+        [
+          26.202,
+          91.705
+        ]
+      ],
+      "distance_km": 2.04,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.25,
+      "status": "RISKY",
+      "source": "SIMULATED",
+      "reason": "Rising riverfront water",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-majuli-northferry",
+      "name": "Char Camp - North Ferry",
+      "from_node_id": "node-camp-majuli",
+      "to_node_id": "node-northbank-e",
+      "geometry": [
+        [
+          26.202,
+          91.705
+        ],
+        [
+          26.2002,
+          91.71566
+        ],
+        [
+          26.196,
+          91.728
+        ]
+      ],
+      "distance_km": 2.39,
+      "speed_kmh": 30,
+      "mode": "ROAD",
+      "water_depth_m": 0.2,
+      "status": "RISKY",
+      "source": "SIMULATED",
+      "reason": "Rising riverfront water",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-northferry-tezpur",
+      "name": "North Ferry - Tezpur Link",
+      "from_node_id": "node-northbank-e",
+      "to_node_id": "node-sup-tezpur",
+      "geometry": [
+        [
+          26.196,
+          91.728
+        ],
+        [
+          26.2043,
+          91.74734
+        ],
+        [
+          26.215,
+          91.765
+        ]
+      ],
+      "distance_km": 4.25,
+      "speed_kmh": 50,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-nalbari-jaluk",
+      "name": "Nalbari - Jalukbari",
+      "from_node_id": "node-sup-nalbari",
+      "to_node_id": "node-saraighat-n",
+      "geometry": [
+        [
+          26.185,
+          91.652
+        ],
+        [
+          26.1897,
+          91.66116
+        ],
+        [
+          26.192,
+          91.672
+        ]
+      ],
+      "distance_km": 2.14,
+      "speed_kmh": 50,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-gorchuk-maligaon",
+      "name": "Gorchuk - Maligaon Link",
+      "from_node_id": "node-gorchuk",
+      "to_node_id": "node-maligaon",
+      "geometry": [
+        [
+          26.126,
+          91.708
+        ],
+        [
+          26.1423,
+          91.70034
+        ],
+        [
+          26.161,
+          91.691
+        ]
+      ],
+      "distance_km": 4.25,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-isbt-fatasil",
+      "name": "ISBT - Fatasil",
+      "from_node_id": "node-isbt",
+      "to_node_id": "node-fatasil",
+      "geometry": [
+        [
+          26.122,
+          91.725
+        ],
+        [
+          26.1402,
+          91.72566
+        ],
+        [
+          26.156,
+          91.728
+        ]
+      ],
+      "distance_km": 3.79,
+      "speed_kmh": 40,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-kahilipara-ganeshguri",
+      "name": "Kahilipara - Ganeshguri",
+      "from_node_id": "node-kahilipara",
+      "to_node_id": "node-ganeshguri",
+      "geometry": [
+        [
+          26.135,
+          91.762
+        ],
+        [
+          26.14155,
+          91.77234
+        ],
+        [
+          26.1505,
+          91.781
+        ]
+      ],
+      "distance_km": 2.56,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-ulubari-chandmari",
+      "name": "Ulubari - Chandmari",
+      "from_node_id": "node-ulubari",
+      "to_node_id": "node-chandmari",
+      "geometry": [
+        [
+          26.1715,
+          91.758
+        ],
+        [
+          26.1787,
+          91.76466
+        ],
+        [
+          26.1835,
+          91.773
+        ]
+      ],
+      "distance_km": 2.01,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-panbazar-chandmari",
+      "name": "Panbazar - Chandmari River Rd",
+      "from_node_id": "node-camp-panbazar",
+      "to_node_id": "node-chandmari",
+      "geometry": [
+        [
+          26.1865,
+          91.742
+        ],
+        [
+          26.1838,
+          91.75834
+        ],
+        [
+          26.1835,
+          91.773
+        ]
+      ],
+      "distance_km": 3.11,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.2,
+      "status": "RISKY",
+      "source": "SIMULATED",
+      "reason": "Rising riverfront water",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-kamakhya-fatasil",
+      "name": "Kamakhya - Fatasil",
+      "from_node_id": "node-camp-kamakhya",
+      "to_node_id": "node-fatasil",
+      "geometry": [
+        [
+          26.162,
+          91.705
+        ],
+        [
+          26.1602,
+          91.71566
+        ],
+        [
+          26.156,
+          91.728
+        ]
+      ],
+      "distance_km": 2.39,
+      "speed_kmh": 35,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-dispur-naregni",
+      "name": "Dispur - Narengi Bypass",
+      "from_node_id": "node-camp-dispur",
+      "to_node_id": "node-naregni",
+      "geometry": [
+        [
+          26.141,
+          91.79
+        ],
+        [
+          26.1533,
+          91.80834
+        ],
+        [
+          26.168,
+          91.825
+        ]
+      ],
+      "distance_km": 4.61,
+      "speed_kmh": 42,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-khanapara-beltola",
+      "name": "Khanapara - Beltola",
+      "from_node_id": "node-wh-khanapara",
+      "to_node_id": "node-beltola",
+      "geometry": [
+        [
+          26.122,
+          91.818
+        ],
+        [
+          26.1262,
+          91.80416
+        ],
+        [
+          26.128,
+          91.792
+        ]
+      ],
+      "distance_km": 2.68,
+      "speed_kmh": 45,
+      "mode": "ROAD",
+      "water_depth_m": 0.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-water-pandu-majuli",
+      "name": "Brahmaputra Boat Channel (Pandu-Char)",
+      "from_node_id": "node-wh-pandu",
+      "to_node_id": "node-camp-majuli",
+      "geometry": [
+        [
+          26.168,
+          91.678
+        ],
+        [
+          26.1838,
+          91.69234
+        ],
+        [
+          26.202,
+          91.705
+        ]
+      ],
+      "distance_km": 4.64,
+      "speed_kmh": 18,
+      "mode": "WATER",
+      "water_depth_m": 3.5,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-water-pandu-northferry",
+      "name": "Brahmaputra Ferry Channel",
+      "from_node_id": "node-wh-pandu",
+      "to_node_id": "node-northbank-e",
+      "geometry": [
+        [
+          26.168,
+          91.678
+        ],
+        [
+          26.1832,
+          91.70216
+        ],
+        [
+          26.196,
+          91.728
+        ]
+      ],
+      "distance_km": 5.88,
+      "speed_kmh": 18,
+      "mode": "WATER",
+      "water_depth_m": 3.5,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-water-northferry-majuli",
+      "name": "North Channel Boat Link",
+      "from_node_id": "node-northbank-e",
+      "to_node_id": "node-camp-majuli",
+      "geometry": [
+        [
+          26.196,
+          91.728
+        ],
+        [
+          26.1978,
+          91.71734
+        ],
+        [
+          26.202,
+          91.705
+        ]
+      ],
+      "distance_km": 2.39,
+      "speed_kmh": 16,
+      "mode": "WATER",
+      "water_depth_m": 3.0,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    },
+    {
+      "id": "edge-water-pandu-panbazar",
+      "name": "Riverfront Boat Channel",
+      "from_node_id": "node-wh-pandu",
+      "to_node_id": "node-camp-panbazar",
+      "geometry": [
+        [
+          26.168,
+          91.678
+        ],
+        [
+          26.17845,
+          91.70916
+        ],
+        [
+          26.1865,
+          91.742
+        ]
+      ],
+      "distance_km": 6.71,
+      "speed_kmh": 16,
+      "mode": "WATER",
+      "water_depth_m": 3.2,
+      "status": "OPEN",
+      "source": "SIMULATED",
+      "reason": "",
+      "confidence": 0.95
+    }
+  ],
+  "resources": [
+    {
+      "id": "water_litre",
+      "name": "Drinking Water",
+      "unit": "L",
+      "kg_per_unit": 1.0,
+      "m3_per_unit": 0.001,
+      "life_critical": true,
+      "planning_rate": 3.0,
+      "planning_basis": "per_person"
+    },
+    {
+      "id": "food_packet",
+      "name": "Food Packets",
+      "unit": "pkts",
+      "kg_per_unit": 0.6,
+      "m3_per_unit": 0.0015,
+      "life_critical": true,
+      "planning_rate": 2.0,
+      "planning_basis": "per_person"
+    },
+    {
+      "id": "medical_kit",
+      "name": "Medical Kits",
+      "unit": "kits",
+      "kg_per_unit": 4.0,
+      "m3_per_unit": 0.02,
+      "life_critical": true,
+      "planning_rate": 1.0,
+      "planning_basis": "per_100_people"
+    },
+    {
+      "id": "medicine_pack",
+      "name": "Essential Medicine Packs",
+      "unit": "packs",
+      "kg_per_unit": 0.5,
+      "m3_per_unit": 0.002,
+      "life_critical": true,
+      "planning_rate": 1.0,
+      "planning_basis": "per_20_people"
+    },
+    {
+      "id": "blanket",
+      "name": "Blankets",
+      "unit": "pcs",
+      "kg_per_unit": 1.2,
+      "m3_per_unit": 0.008,
+      "life_critical": false,
+      "planning_rate": 1.0,
+      "planning_basis": "per_person"
+    },
+    {
+      "id": "rescue_kit",
+      "name": "Rescue Kits",
+      "unit": "kits",
+      "kg_per_unit": 12.0,
+      "m3_per_unit": 0.06,
+      "life_critical": true,
+      "planning_rate": 2.0,
+      "planning_basis": "per_severity"
+    }
+  ],
+  "camps": [
+    {
+      "id": "camp-panbazar",
+      "name": "Panbazar Riverfront Camp",
+      "node_id": "node-camp-panbazar",
+      "lat": 26.1865,
+      "lng": 91.742,
+      "population": 1800,
+      "medical_cases": 45,
+      "vulnerable_count": 680,
+      "severity": 4,
+      "on_hand": {
+        "water_litre": 600,
+        "food_packet": 400,
+        "medical_kit": 2,
+        "medicine_pack": 15,
+        "blanket": 300,
+        "rescue_kit": 2
+      }
+    },
+    {
+      "id": "camp-jalukbari",
+      "name": "Jalukbari University Camp",
+      "node_id": "node-camp-jalukbari",
+      "lat": 26.1535,
+      "lng": 91.662,
+      "population": 2400,
+      "medical_cases": 8,
+      "vulnerable_count": 280,
+      "severity": 2,
+      "on_hand": {
+        "water_litre": 4800,
+        "food_packet": 3200,
+        "medical_kit": 14,
+        "medicine_pack": 75,
+        "blanket": 1800,
+        "rescue_kit": 3
+      }
+    },
+    {
+      "id": "camp-majuli",
+      "name": "North Bank Char Camp",
+      "node_id": "node-camp-majuli",
+      "lat": 26.202,
+      "lng": 91.705,
+      "population": 650,
+      "medical_cases": 20,
+      "vulnerable_count": 240,
+      "severity": 4,
+      "on_hand": {
+        "water_litre": 250,
+        "food_packet": 150,
+        "medical_kit": 1,
+        "medicine_pack": 5,
+        "blanket": 100,
+        "rescue_kit": 1
+      }
+    },
+    {
+      "id": "camp-dispur",
+      "name": "Dispur Relief Hub",
+      "node_id": "node-camp-dispur",
+      "lat": 26.141,
+      "lng": 91.79,
+      "population": 1400,
+      "medical_cases": 22,
+      "vulnerable_count": 420,
+      "severity": 3,
+      "on_hand": {
+        "water_litre": 500,
+        "food_packet": 300,
+        "medical_kit": 2,
+        "medicine_pack": 12,
+        "blanket": 200,
+        "rescue_kit": 1
+      }
+    },
+    {
+      "id": "camp-noonmati",
+      "name": "Noonmati Industrial Camp",
+      "node_id": "node-camp-noonmati",
+      "lat": 26.178,
+      "lng": 91.805,
+      "population": 1150,
+      "medical_cases": 16,
+      "vulnerable_count": 320,
+      "severity": 3,
+      "on_hand": {
+        "water_litre": 400,
+        "food_packet": 250,
+        "medical_kit": 2,
+        "medicine_pack": 10,
+        "blanket": 250,
+        "rescue_kit": 1
+      }
+    },
+    {
+      "id": "camp-kamakhya",
+      "name": "Kamakhya Foothill Camp",
+      "node_id": "node-camp-kamakhya",
+      "lat": 26.162,
+      "lng": 91.705,
+      "population": 600,
+      "medical_cases": 6,
+      "vulnerable_count": 140,
+      "severity": 2,
+      "on_hand": {
+        "water_litre": 900,
+        "food_packet": 600,
+        "medical_kit": 4,
+        "medicine_pack": 18,
+        "blanket": 400,
+        "rescue_kit": 2
+      }
+    }
+  ],
+  "warehouses": [
+    {
+      "id": "wh-guwahati-central",
+      "name": "Guwahati Central Depot",
+      "node_id": "node-wh-central",
+      "lat": 26.165,
+      "lng": 91.745,
+      "capacity_m3": 500.0,
+      "has_jetty": false,
+      "inventory": {
+        "water_litre": {
+          "on_hand": 10000,
+          "reorder_level": 2500
+        },
+        "food_packet": {
+          "on_hand": 6500,
+          "reorder_level": 1500
+        },
+        "medical_kit": {
+          "on_hand": 12,
+          "reorder_level": 20
+        },
+        "medicine_pack": {
+          "on_hand": 180,
+          "reorder_level": 40
+        },
+        "blanket": {
+          "on_hand": 2400,
+          "reorder_level": 500
+        },
+        "rescue_kit": {
+          "on_hand": 16,
+          "reorder_level": 5
+        }
+      }
+    },
+    {
+      "id": "wh-pandu-jetty",
+      "name": "Pandu River Port Warehouse",
+      "node_id": "node-wh-pandu",
+      "lat": 26.168,
+      "lng": 91.678,
+      "capacity_m3": 350.0,
+      "has_jetty": true,
+      "inventory": {
+        "water_litre": {
+          "on_hand": 5000,
+          "reorder_level": 1200
+        },
+        "food_packet": {
+          "on_hand": 3500,
+          "reorder_level": 800
+        },
+        "medical_kit": {
+          "on_hand": 8,
+          "reorder_level": 12
+        },
+        "medicine_pack": {
+          "on_hand": 90,
+          "reorder_level": 25
+        },
+        "blanket": {
+          "on_hand": 1200,
+          "reorder_level": 300
+        },
+        "rescue_kit": {
+          "on_hand": 12,
+          "reorder_level": 4
+        }
+      }
+    },
+    {
+      "id": "wh-khanapara",
+      "name": "Khanapara East Depot",
+      "node_id": "node-wh-khanapara",
+      "lat": 26.122,
+      "lng": 91.818,
+      "capacity_m3": 400.0,
+      "has_jetty": false,
+      "inventory": {
+        "water_litre": {
+          "on_hand": 4000,
+          "reorder_level": 1200
+        },
+        "food_packet": {
+          "on_hand": 3000,
+          "reorder_level": 800
+        },
+        "medical_kit": {
+          "on_hand": 6,
+          "reorder_level": 15
+        },
+        "medicine_pack": {
+          "on_hand": 80,
+          "reorder_level": 25
+        },
+        "blanket": {
+          "on_hand": 1500,
+          "reorder_level": 300
+        },
+        "rescue_kit": {
+          "on_hand": 8,
+          "reorder_level": 4
+        }
+      }
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "sup-nalbari",
+      "name": "Nalbari Medical & Relief Corp",
+      "node_id": "node-sup-nalbari",
+      "lat": 26.185,
+      "lng": 91.652,
+      "lead_time_min": 24.0,
+      "reliability": 0.94,
+      "stock": {
+        "medical_kit": 80,
+        "medicine_pack": 400,
+        "water_litre": 15000,
+        "food_packet": 8000,
+        "blanket": 2000,
+        "rescue_kit": 30
+      }
+    },
+    {
+      "id": "sup-nagaon",
+      "name": "Nagaon Agro & Food Supply",
+      "node_id": "node-sup-nagaon",
+      "lat": 26.135,
+      "lng": 91.845,
+      "lead_time_min": 28.0,
+      "reliability": 0.91,
+      "stock": {
+        "water_litre": 25000,
+        "food_packet": 20000,
+        "blanket": 3000,
+        "medical_kit": 20,
+        "medicine_pack": 100,
+        "rescue_kit": 15
+      }
+    },
+    {
+      "id": "sup-tezpur",
+      "name": "Tezpur Emergency Logistics",
+      "node_id": "node-sup-tezpur",
+      "lat": 26.215,
+      "lng": 91.765,
+      "lead_time_min": 35.0,
+      "reliability": 0.85,
+      "stock": {
+        "rescue_kit": 40,
+        "blanket": 2500,
+        "water_litre": 10000,
+        "food_packet": 6000,
+        "medical_kit": 30,
+        "medicine_pack": 150
+      }
+    },
+    {
+      "id": "sup-shillong",
+      "name": "Shillong Highland Pharma",
+      "node_id": "node-sup-shillong",
+      "lat": 26.102,
+      "lng": 91.825,
+      "lead_time_min": 30.0,
+      "reliability": 0.96,
+      "stock": {
+        "medical_kit": 100,
+        "medicine_pack": 500,
+        "water_litre": 8000,
+        "food_packet": 4000,
+        "blanket": 1000,
+        "rescue_kit": 20
+      }
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "veh-truck10-1",
+      "name": "Assam Heavy 10T-A",
+      "vehicle_type": "10T Truck",
+      "capacity_kg": 10000.0,
+      "capacity_m3": 40.0,
+      "max_wading_depth_m": 0.6,
+      "mode": "ROAD",
+      "home_node_id": "node-wh-central",
+      "lat": 26.165,
+      "lng": 91.745
+    },
+    {
+      "id": "veh-truck10-2",
+      "name": "Assam Heavy 10T-B",
+      "vehicle_type": "10T Truck",
+      "capacity_kg": 10000.0,
+      "capacity_m3": 40.0,
+      "max_wading_depth_m": 0.6,
+      "mode": "ROAD",
+      "home_node_id": "node-wh-khanapara",
+      "lat": 26.122,
+      "lng": 91.818
+    },
+    {
+      "id": "veh-truck5-1",
+      "name": "Relief Cargo 5T-A",
+      "vehicle_type": "5T Truck",
+      "capacity_kg": 5000.0,
+      "capacity_m3": 22.0,
+      "max_wading_depth_m": 0.5,
+      "mode": "ROAD",
+      "home_node_id": "node-wh-central",
+      "lat": 26.165,
+      "lng": 91.745
+    },
+    {
+      "id": "veh-truck5-2",
+      "name": "Relief Cargo 5T-B",
+      "vehicle_type": "5T Truck",
+      "capacity_kg": 5000.0,
+      "capacity_m3": 22.0,
+      "max_wading_depth_m": 0.5,
+      "mode": "ROAD",
+      "home_node_id": "node-wh-pandu",
+      "lat": 26.168,
+      "lng": 91.678
+    },
+    {
+      "id": "veh-4x4-1",
+      "name": "All-Terrain 4x4-A",
+      "vehicle_type": "4x4 Light Truck",
+      "capacity_kg": 2200.0,
+      "capacity_m3": 10.0,
+      "max_wading_depth_m": 0.85,
+      "mode": "ROAD",
+      "home_node_id": "node-wh-central",
+      "lat": 26.165,
+      "lng": 91.745
+    },
+    {
+      "id": "veh-4x4-2",
+      "name": "All-Terrain 4x4-B",
+      "vehicle_type": "4x4 Light Truck",
+      "capacity_kg": 2200.0,
+      "capacity_m3": 10.0,
+      "max_wading_depth_m": 0.85,
+      "mode": "ROAD",
+      "home_node_id": "node-wh-khanapara",
+      "lat": 26.122,
+      "lng": 91.818
+    },
+    {
+      "id": "veh-van-1",
+      "name": "Rapid Medical Van-A",
+      "vehicle_type": "Relief Van",
+      "capacity_kg": 1200.0,
+      "capacity_m3": 6.0,
+      "max_wading_depth_m": 0.3,
+      "mode": "ROAD",
+      "home_node_id": "node-wh-central",
+      "lat": 26.165,
+      "lng": 91.745
+    },
+    {
+      "id": "veh-van-2",
+      "name": "Rapid Medical Van-B",
+      "vehicle_type": "Relief Van",
+      "capacity_kg": 1200.0,
+      "capacity_m3": 6.0,
+      "max_wading_depth_m": 0.3,
+      "mode": "ROAD",
+      "home_node_id": "node-wh-khanapara",
+      "lat": 26.122,
+      "lng": 91.818
+    },
+    {
+      "id": "veh-boat-1",
+      "name": "Brahmaputra Rescue Boat-1",
+      "vehicle_type": "Rescue Boat",
+      "capacity_kg": 2000.0,
+      "capacity_m3": 12.0,
+      "max_wading_depth_m": 10.0,
+      "mode": "WATER",
+      "home_node_id": "node-wh-pandu",
+      "lat": 26.168,
+      "lng": 91.678
+    },
+    {
+      "id": "veh-boat-2",
+      "name": "Brahmaputra Rescue Boat-2",
+      "vehicle_type": "Rescue Boat",
+      "capacity_kg": 2000.0,
+      "capacity_m3": 12.0,
+      "max_wading_depth_m": 10.0,
+      "mode": "WATER",
+      "home_node_id": "node-wh-pandu",
+      "lat": 26.168,
+      "lng": 91.678
+    }
+  ],
+  "flood_zones": [
+    {
+      "id": "fz-north-char",
+      "name": "North Bank Char Inundation",
+      "severity": 4,
+      "stage": 1,
+      "active": true,
+      "coordinates": [
+        [
+          [
+            26.193,
+            91.68
+          ],
+          [
+            26.212,
+            91.685
+          ],
+          [
+            26.214,
+            91.732
+          ],
+          [
+            26.192,
+            91.73
+          ],
+          [
+            26.193,
+            91.68
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "fz-bharalu-basin",
+      "name": "Bharalu & Noonmati Floodplain",
+      "severity": 3,
+      "stage": 2,
+      "active": false,
+      "coordinates": [
+        [
+          [
+            26.174,
+            91.768
+          ],
+          [
+            26.188,
+            91.772
+          ],
+          [
+            26.187,
+            91.812
+          ],
+          [
+            26.173,
+            91.808
+          ],
+          [
+            26.174,
+            91.768
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "fz-panbazar-bank",
+      "name": "Panbazar Riverfront Surge",
+      "severity": 3,
+      "stage": 2,
+      "active": false,
+      "coordinates": [
+        [
+          [
+            26.181,
+            91.73
+          ],
+          [
+            26.191,
+            91.732
+          ],
+          [
+            26.191,
+            91.752
+          ],
+          [
+            26.181,
+            91.75
+          ],
+          [
+            26.181,
+            91.73
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "fz-gs-road-flash",
+      "name": "Bhangagarh-Zoo Road Flash Flood",
+      "severity": 2,
+      "stage": 3,
+      "active": false,
+      "coordinates": [
+        [
+          [
+            26.162,
+            91.762
+          ],
+          [
+            26.174,
+            91.766
+          ],
+          [
+            26.174,
+            91.788
+          ],
+          [
+            26.162,
+            91.785
+          ],
+          [
+            26.162,
+            91.762
+          ]
+        ]
+      ]
+    }
+  ]
+}
